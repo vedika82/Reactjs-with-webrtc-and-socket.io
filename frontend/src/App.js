@@ -21,20 +21,22 @@ function App() {
 	const [ idToCall, setIdToCall ] = useState("")
 	const [ callEnded, setCallEnded] = useState(false)
 	const [ name, setName ] = useState("")
+	//reference a video for my and other user video
 	const myVideo = useRef()
 	const userVideo = useRef()
 	const connectionRef= useRef()
 
+//allow the webcam usage
 	useEffect(() => {
 		navigator.mediaDevices.getUserMedia({ video: true, audio: true }).then((stream) => {
 			setStream(stream)
 				myVideo.current.srcObject = stream
 		})
-
+//from server give the id
 	socket.on("me", (id) => {
 			setMe(id)
 		})
-
+//inital load 
 		socket.on("callUser", (data) => {
 			setReceivingCall(true)
 			setCaller(data.from)
@@ -43,12 +45,14 @@ function App() {
 		})
 	}, [])
 
+	//for a new peer
 	const callUser = (id) => {
 		const peer = new Peer({
 			initiator: true,
 			trickle: false,
 			stream: stream
 		})
+		// for a user to call we need a id and the signal data
 		peer.on("signal", (data) => {
 			socket.emit("callUser", {
 				userToCall: id,
