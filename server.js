@@ -22,7 +22,7 @@ io.on("connection",(socket) =>{
         io.to(data.userToCall).emit("callUser", {signal:data.signalData, from: data.from, name:data.name})
     })
 // to answer the call of a user
-    socket.on("answerCall",(data)=> io.to(data.to).emit("callAccepted"), data.signal)
+    socket.on("answerCall",(data)=> io.to(data.to).emit("callAccepted", data.signal))
 })
 
 server.listen (5000, ()=>console.log("server is running at port 5000"))
