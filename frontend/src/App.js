@@ -61,11 +61,13 @@ function App() {
 				name: name
 			})
 		})
+		//other persons video is given here
 		peer.on("stream", (stream) => {
 			
 				userVideo.current.srcObject = stream
 			
 		})
+		//call accepted socket 
 		socket.on("callAccepted", (signal) => {
 			setCallAccepted(true)
 			peer.signal(signal)
@@ -73,7 +75,7 @@ function App() {
 
 		connectionRef.current = peer
 	}
-
+//to answer the call of the user called
 	const answerCall =() =>  {
 		setCallAccepted(true)
 		const peer = new Peer({
@@ -91,13 +93,13 @@ function App() {
 		peer.signal(callerSignal)
 		connectionRef.current = peer
 	}
-
+//to leave the call when needed
 	const leaveCall = () => {
 		setCallEnded(true)
 		connectionRef.current.destroy()
 	}
 
-	return (
+	return (//buutons and all here so nothing to be shicked
 		<>
 			<h1 style={{ textAlign: "center", color: '#fff' }}>Zoomish</h1>
 		<div className="container">
